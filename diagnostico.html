@@ -131,16 +131,6 @@
     };
 
     btn.disabled = true; btn.textContent = 'Enviando...';
-    // Cópia do lead para o Funil do Painel Yale Barbosa (Jornada do Cliente)
-    try {
-      var txt = function (s) { return s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : ''; };
-      fetch('https://byttjbmmifhqmcgtoadz.supabase.co/rest/v1/rpc/novo_lead', {
-        method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json', apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dHRqYm1taWZocW1jZ3RvYWR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MTAwOTksImV4cCI6MjExMDA4NjA5OX0.EwERWdH6AimQ4Go2NGXHNd_vRSt15CKN9fnEzy_A5Ew', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dHRqYm1taWZocW1jZ3RvYWR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MTAwOTksImV4cCI6MjExMDA4NjA5OX0.EwERWdH6AimQ4Go2NGXHNd_vRSt15CKN9fnEzy_A5Ew' },
-        body: JSON.stringify({ p_nome: dados.nome, p_whatsapp: dados.telefone, p_email: dados.email, p_origem: 'Página das médicas', p_profissao: 'Médica',
-          p_renda: txt(f.renda), p_momento: txt(f.momento), p_quando: d.get('inicio') })
-      }).catch(function () {});
-    } catch (e) {}
 
     function sucesso(){ f.style.display = 'none'; document.getElementById('ok').style.display = 'block'; window.scrollTo(0, 0); }
 
